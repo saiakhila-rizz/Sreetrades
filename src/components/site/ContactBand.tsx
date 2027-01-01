@@ -4,9 +4,9 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { site, telHref, whatsappLink } from "@/config/site";
 
 const SHOP_MAPS_URL =
@@ -149,7 +149,7 @@ export function ContactBand() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-success px-5 py-3 text-sm font-semibold text-ink-foreground transition hover:opacity-90"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               WhatsApp
             </a>
           </div>

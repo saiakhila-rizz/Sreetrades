@@ -5,7 +5,7 @@ import { PublicLayout } from "@/components/site/PublicLayout";
 import { InquiryDialog } from "@/components/site/InquiryDialog";
 import { Button } from "@/components/ui/button";
 import { categoryImages } from "@/lib/product-image";
-import { productCategories, site, telLink } from "@/config/site";
+import { productCategories, site } from "@/config/site";
 
 const title = `${site.shortName} — Known for Quality, Built on Trust.`;
 const description =
@@ -61,7 +61,7 @@ const containCategories = new Set<string>([
 function Index() {
   return (
     <PublicLayout>
-      <section className="relative isolate overflow-hidden bg-[#05134d]">
+      <section className="relative isolate overflow-hidden bg-[#071629]">
         <img
           src={heroImage}
           alt="Stacks of TMT steel bars at our hardware yard"
@@ -69,14 +69,16 @@ function Index() {
           decoding="sync"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 34%, black 56%, black 100%)",
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 18%, black 42%, black 100%), linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+            WebkitMaskComposite: "source-in",
             maskImage:
-              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 34%, black 56%, black 100%)",
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 18%, black 42%, black 100%), linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+            maskComposite: "intersect",
           }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-contain object-right-bottom select-none"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-auto max-w-none object-contain object-right-bottom opacity-30 transition-opacity duration-300 select-none sm:opacity-40 md:opacity-55 lg:opacity-80 xl:opacity-100"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05134d] via-[#05134d]/75 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071629] via-[#071629]/75 to-transparent"
           aria-hidden="true"
         />
         <div className="container-page relative z-10 py-20 pr-16 text-ink-foreground sm:py-28 sm:pr-24">
@@ -106,14 +108,6 @@ function Index() {
                 </Button>
               }
             />
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white/40 bg-transparent text-ink-foreground hover:bg-white/10"
-            >
-              <a href={telLink}>Call {site.phones[0]}</a>
-            </Button>
           </div>
         </div>
       </section>

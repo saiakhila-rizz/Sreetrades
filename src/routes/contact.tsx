@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { PageHero, PublicLayout } from "@/components/site/PublicLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,7 +45,7 @@ function ContactPage() {
 
     const href = inquiryWhatsAppLink({
       name: String(data.get("name") ?? "").trim(),
-      phone: String(data.get("phone") ?? "").trim(),
+      phone: `+91 ${String(data.get("phone") ?? "").trim()}`,
       email: String(data.get("email") ?? "").trim(),
       message: String(data.get("message") ?? "").trim(),
     });
@@ -74,7 +75,30 @@ function ContactPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" name="phone" required maxLength={20} inputMode="tel" />
+                  <div className="flex items-center">
+                    <span className="inline-flex h-9 items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm font-medium text-muted-foreground">
+                      +91
+                    </span>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      maxLength={10}
+                      inputMode="numeric"
+                      pattern="[6-9][0-9]{9}"
+                      title="Enter a valid 10-digit Indian mobile number"
+                      placeholder="98444 71117"
+                      className="rounded-l-none"
+                      onInput={(e) => {
+                        const input = e.currentTarget;
+                        const digits = input.value.replace(/\D/g, "");
+                        input.value = (
+                          digits.length > 10 && digits.startsWith("91") ? digits.slice(2) : digits
+                        ).slice(0, 10);
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
               <div className="space-y-2">
@@ -87,7 +111,7 @@ function ContactPage() {
               </div>
               <div className="flex flex-wrap gap-3">
                 <Button type="submit" size="lg" className="bg-success text-ink-foreground hover:opacity-90">
-                  <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="mr-2 h-4 w-4" />
                   Send on WhatsApp
                 </Button>
               </div>
@@ -155,7 +179,7 @@ function ContactPage() {
               </Button>
               <Button asChild className="bg-success text-ink-foreground hover:opacity-90">
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp
+                  <WhatsAppIcon className="mr-2 h-4 w-4" /> WhatsApp
                 </a>
               </Button>
             </div>

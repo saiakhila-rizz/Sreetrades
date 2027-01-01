@@ -1,5 +1,6 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { site, telLink, whatsappLink } from "@/config/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function FloatingButtons() {
   return (
@@ -11,7 +12,7 @@ export function FloatingButtons() {
         aria-label="Chat with us on WhatsApp"
         className="flex h-13 w-13 items-center justify-center rounded-full bg-success text-ink-foreground shadow-lg transition-transform hover:scale-110"
       >
-        <MessageCircle className="h-6 w-6" aria-hidden="true" />
+        <WhatsAppIcon className="h-6 w-6" />
       </a>
       <a
         href={telLink}

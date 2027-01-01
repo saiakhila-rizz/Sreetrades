@@ -23,7 +23,7 @@ const SOCIAL_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="mt-20 bg-ink text-ink-foreground">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
+      <div className="container-page grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.7fr_1.4fr_0.85fr]">
         <div>
           <h3 className="font-display text-xl font-bold uppercase">{site.shortName}</h3>
           <p className="mt-3 text-sm text-ink-foreground/70">
@@ -109,9 +109,12 @@ export function SiteFooter() {
                 </a>
               ))}
             </li>
-            <li className="flex gap-2">
+            <li className="flex min-w-0 items-center gap-2">
               <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <a href={`mailto:${site.email}`} className="break-all hover:text-accent">
+              <a
+                href={`mailto:${site.email}`}
+                className="min-w-0 break-words hover:text-accent sm:whitespace-nowrap"
+              >
                 {site.email}
               </a>
             </li>

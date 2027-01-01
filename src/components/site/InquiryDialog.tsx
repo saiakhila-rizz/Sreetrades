@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
   Dialog,
   DialogContent,
@@ -13,7 +13,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-const WHATSAPP_NUMBER = "917259789414";
+const WHATSAPP_NUMBER = "919844471117";
+
+function normalizeIndianPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  const withoutCountry = digits.length > 10 && digits.startsWith("91") ? digits.slice(2) : digits;
+  return withoutCountry.slice(0, 10);
+}
 
 interface InquiryDialogProps {
   trigger?: ReactNode;
@@ -38,7 +44,7 @@ export function InquiryDialog({
       "Hello Srinidi Traders, I would like to request a quote:",
       "",
       `*Name:* ${name.trim()}`,
-      phone.trim() ? `*Phone:* ${phone.trim()}` : null,
+      phone.trim() ? `*Phone:* +91 ${phone.trim()}` : null,
       product.trim() ? `*Material / Product:* ${product.trim()}` : null,
       quantity.trim() ? `*Quantity:* ${quantity.trim()}` : null,
       message.trim() ? `*Details:* ${message.trim()}` : null,
@@ -79,13 +85,23 @@ export function InquiryDialog({
 
           <div className="space-y-1.5">
             <Label htmlFor="quote-phone">Phone Number</Label>
-            <Input
-              id="quote-phone"
-              type="tel"
-              placeholder="+91 XXXXX XXXXX"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
+            <div className="flex items-center">
+              <span className="inline-flex h-9 items-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm font-medium text-muted-foreground">
+                +91
+              </span>
+              <Input
+                id="quote-phone"
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                pattern="[6-9][0-9]{9}"
+                title="Enter a valid 10-digit Indian mobile number"
+                placeholder="98444 71117"
+                className="rounded-l-none"
+                value={phone}
+                onChange={(e) => setPhone(normalizeIndianPhone(e.target.value))}
+              />
+            </div>
           </div>
 
           <div className="space-y-1.5">
@@ -123,7 +139,7 @@ export function InquiryDialog({
             type="submit"
             className="w-full bg-[#2e8b57] text-white hover:bg-[#257347]"
           >
-            <MessageCircle className="mr-2 h-4 w-4" />
+            <WhatsAppIcon className="mr-2 h-4 w-4" />
             Send on WhatsApp
           </Button>
         </form>
