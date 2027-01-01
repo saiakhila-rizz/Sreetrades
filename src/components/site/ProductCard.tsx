@@ -8,7 +8,7 @@ import { InquiryDialog } from "./InquiryDialog";
 export function ProductCard({ product }: { product: PublicProduct }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const fullLabel = formatProductLabel(product);
-  const imageSrc = productImageSrc(product.image_url, product.category);
+  const imageSrc = productImageSrc(product.image_url, product.category, product.id);
 
   useEffect(() => {
     if (!lightboxOpen) return;

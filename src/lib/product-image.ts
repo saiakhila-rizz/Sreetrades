@@ -42,8 +42,17 @@ export function isContainImage(productId: string) {
   return containImageIds.has(productId);
 }
 
+import { STATIC_PRODUCTS } from "@/lib/static-products";
+
+const productImagesById: Record<string, string> = Object.fromEntries(
+  STATIC_PRODUCTS.flatMap((product) => (product.image_url ? [[product.id, product.image_url]] : [])),
+);
+
 /** Returns a bundled asset URL or static image path for offline/static builds. */
-export function productImageSrc(imageUrl: string | null, category: string) {
+export function productImageSrc(imageUrl: string | null, category: string, productId?: string) {
+  if (productId && productImagesById[productId]) {
+    return productImagesById[productId];
+  }
   if (imageUrl) {
     if (
       imageUrl.startsWith("/") ||
