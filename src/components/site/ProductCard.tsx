@@ -41,7 +41,7 @@ export function ProductCard({ product }: { product: PublicProduct }) {
           <img
             src={imageSrc}
             alt={fullLabel}
-            loading="lazy"
+            loading="eager"
             decoding="async"
             className="absolute inset-0 h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
           />
