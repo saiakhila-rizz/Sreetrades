@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { PageHero, PublicLayout } from "@/components/site/PublicLayout";
-import storeImage from "@/assets/gallery-store.png";
+import storeImage from "@/assets/gallery-store.webp";
 import founderPhoto from "@/assets/founder.jpg";
 import director1Photo from "@/assets/director_1.jpg";
 import director2Photo from "@/assets/director_2.jpg";

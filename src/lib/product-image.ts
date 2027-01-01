@@ -1,10 +1,10 @@
 import ironSteel from "@/assets/cat-iron-steel.jpg";
 import plumbing from "@/assets/cat-plumbing.jpg";
-import electrical from "@/assets/cat-electrical.jpg";
-import sanitaryware from "@/assets/cat-taps-showers.png";
-import paintings from "@/assets/cat-paintings.png";
+import electrical from "@/assets/cat-electrical.webp";
+import sanitaryware from "@/assets/cat-taps-showers.webp";
+import paintings from "@/assets/cat-paintings.webp";
 import ultratechCement from "@/assets/ultratech-cement.jpg";
-import roffTile from "@/assets/roff-tile.jpg";
+import roffTile from "@/assets/roff-tile.webp";
 import birlaWhiteCement from "@/assets/birla-white-cement.jpg";
 import concreteCoverBlock from "@/assets/Concrete_Cover_Block.jpg";
 
