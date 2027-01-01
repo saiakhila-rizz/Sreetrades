@@ -24,7 +24,7 @@ const WHATSAPP_URL = whatsappLink(
 );
 
 const MAPS_BUTTON_CLASS =
-  "mt-2 inline-flex items-center gap-2 rounded-md bg-[#f97316] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ea580c]";
+  "mt-2 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition hover:bg-accent/90";
 
 export function ContactBand() {
   return (

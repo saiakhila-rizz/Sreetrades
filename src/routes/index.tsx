@@ -61,7 +61,7 @@ const containCategories = new Set<string>([
 function Index() {
   return (
     <PublicLayout>
-      <section className="relative isolate overflow-hidden bg-[#071629]">
+      <section className="relative isolate overflow-hidden bg-[#05134d]">
         <img
           src={heroImage}
           alt="Stacks of TMT steel bars at our hardware yard"
@@ -76,7 +76,7 @@ function Index() {
           className="pointer-events-none absolute inset-0 h-full w-full object-contain object-right-bottom select-none"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071629] via-[#071629]/75 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05134d] via-[#05134d]/75 to-transparent"
           aria-hidden="true"
         />
         <div className="container-page relative z-10 py-20 pr-16 text-ink-foreground sm:py-28 sm:pr-24">
