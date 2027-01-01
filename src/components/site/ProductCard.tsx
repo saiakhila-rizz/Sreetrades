@@ -36,13 +36,14 @@ export function ProductCard({ product }: { product: PublicProduct }) {
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={`View full image of ${fullLabel}`}
-          className="group relative aspect-4/3 w-full cursor-zoom-in overflow-hidden bg-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="group relative aspect-4/3 w-full shrink-0 cursor-zoom-in overflow-hidden bg-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <img
             src={imageSrc}
             alt={fullLabel}
             loading="lazy"
-            className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
           />
         </button>
 
