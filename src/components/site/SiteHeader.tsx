@@ -26,10 +26,10 @@ export function SiteHeader() {
             className="h-11 w-11 shrink-0 rounded-md object-contain"
           />
           <span className="min-w-0">
-            <span className="block truncate font-display text-lg leading-tight font-bold uppercase text-[#DFB341]">
+            <span className="block truncate font-display text-lg leading-tight font-bold tracking-wide uppercase text-primary">
               {site.shortName}
             </span>
-            <span className="block truncate text-xs font-semibold tracking-wide text-[#DFB341]">
+            <span className="block truncate text-xs font-semibold tracking-wider text-[#9A7418]">
               Known for Quality
             </span>
           </span>

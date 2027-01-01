@@ -4,8 +4,8 @@ export const site = {
   shortName: "Sreenidhi Traders",
   tagline: "Known for Quality, Built on Trust.",
   established: 1989,
-  phones: ["+91 9986247399", "+91 9986247399"], // replace with your 2nd number
-  whatsapp: "919986247399", // digits only, with country code
+  phones: ["+91 9844471117", "+91 9986247399"], // replace with your 2nd number
+  whatsapp: "919844471117", // digits only, with country code
   whatsappMessage: "Hello, I would like to know more about your products.",
   email: "sreenidhitraders@gmail.com",
   headOfficeAddress: {
