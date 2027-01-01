@@ -71,7 +71,7 @@ function ProductsPage() {
 
   function goToPage(nextPage: number) {
     setPage(nextPage);
-    gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    gridTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
   }
 
   function handleQueryChange(nextValue: string) {
@@ -92,7 +92,7 @@ function ProductsPage() {
         subtitle="Stocked in depth across five departments. Prices vary daily with the steel market — send an enquiry for today's rate."
       />
 
-      <div ref={gridTopRef} className="container-page py-10">
+      <div ref={gridTopRef} className="container-page scroll-mt-20 py-10">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             <Link
