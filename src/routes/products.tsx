@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { PageHero, PublicLayout } from "@/components/site/PublicLayout";
 import { ProductCard } from "@/components/site/ProductCard";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { listPublicProducts } from "@/lib/catalog.functions";
 import { productCategories, site } from "@/config/site";
@@ -45,10 +44,11 @@ function ProductsPage() {
   const { data: products } = useSuspenseQuery(catalogQuery);
   const { category, q } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [page, setPage] = useState(1);
+  const gridTopRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
   }, [category, q]);
 
   const query = q ?? "";
@@ -64,8 +64,15 @@ function ProductsPage() {
     return matchesCategory && matchesTerm;
   });
 
-  const visibleProducts = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const startIdx = (currentPage - 1) * PAGE_SIZE;
+  const visibleProducts = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+  function goToPage(nextPage: number) {
+    setPage(nextPage);
+    gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function handleQueryChange(nextValue: string) {
     void navigate({
@@ -85,7 +92,7 @@ function ProductsPage() {
         subtitle="Stocked in depth across five departments. Prices vary daily with the steel market — send an enquiry for today's rate."
       />
 
-      <div className="container-page py-10">
+      <div ref={gridTopRef} className="container-page py-10">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             <Link
@@ -130,8 +137,9 @@ function ProductsPage() {
         </div>
 
         <p className="mt-6 text-sm text-muted-foreground">
-          Showing {visibleProducts.length} of {filtered.length} product
-          {filtered.length === 1 ? "" : "s"}
+          {filtered.length === 0
+            ? "Showing 0 products"
+            : `Showing ${startIdx + 1}–${startIdx + visibleProducts.length} of ${filtered.length} product${filtered.length === 1 ? "" : "s"}`}
           {category ? ` in ${category}` : ""}
         </p>
 
@@ -146,17 +154,50 @@ function ProductsPage() {
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
-            {hasMore && (
-              <div className="mt-10 flex justify-center">
-                <Button
+            {totalPages > 1 && (
+              <nav
+                aria-label="Product pages"
+                className="mt-12 flex flex-wrap items-center justify-center gap-2"
+              >
+                <button
                   type="button"
-                  variant="outline"
-                  size="lg"
-                  onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  onClick={() => goToPage(currentPage - 1)}
+                  disabled={currentPage <= 1}
+                  className="inline-flex h-10 items-center gap-1 rounded-full border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-40"
                 >
-                  Load more products ({filtered.length - visibleProducts.length} remaining)
-                </Button>
-              </div>
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Prev</span>
+                </button>
+
+                {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => {
+                  const isActive = pageNum === currentPage;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => goToPage(pageNum)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold transition-colors ${
+                        isActive
+                          ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                          : "border-border bg-card hover:bg-secondary"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage + 1)}
+                  disabled={currentPage >= totalPages}
+                  className="inline-flex h-10 items-center gap-1 rounded-full border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </nav>
             )}
           </>
         )}
