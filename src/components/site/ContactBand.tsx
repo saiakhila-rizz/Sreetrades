@@ -12,10 +12,10 @@ import { site, telHref, whatsappLink } from "@/config/site";
 const SHOP_MAPS_URL =
   "https://www.google.com/maps/place/SREENIDHI+TRADERS/@13.424072,77.7278385,17z/data=!4m14!1m7!3m6!1s0x3bb1e5dee83654ff:0x5ceefdeefff8669a!2sSREENIDHI+TRADERS!8m2!3d13.4240668!4d77.7304134!16s%2Fg%2F11j1mcdmk2!3m5!1s0x3bb1e5dee83654ff:0x5ceefdeefff8669a!8m2!3d13.4240668!4d77.7304134!16s%2Fg%2F11j1mcdmk2?entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D";
 
-const PHONE_CONTACTS = [
+const PHONE_CONTACTS: { name: string; phone: string }[] = [
   { name: "T.R.Suraj", phone: site.phones[1] },
   { name: "T.R.Nithesh", phone: site.phones[0] },
-].filter((entry): entry is { name: string; phone: string } => Boolean(entry.phone));
+].filter((entry) => Boolean(entry.phone));
 
 const PRIMARY_PHONE_HREF = telHref(site.phones[0]);
 

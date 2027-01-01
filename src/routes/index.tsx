@@ -21,6 +21,25 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HardwareStore",
+          name: site.name,
+          description,
+          telephone: site.phones[0],
+          email: site.email,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: site.address.line1,
+            addressLocality: site.address.line2,
+            addressCountry: "IN",
+          },
+        }),
+      },
+    ],
   }),
   component: Index,
 });
@@ -46,6 +65,8 @@ function Index() {
         <img
           src={heroImage}
           alt="Stacks of TMT steel bars at our hardware yard"
+          fetchPriority="high"
+          decoding="sync"
           style={{
             WebkitMaskImage:
               "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 34%, black 56%, black 100%)",
@@ -125,6 +146,7 @@ function Index() {
                     src={categoryImages[category]}
                     alt={category}
                     loading="lazy"
+                    decoding="async"
                     className={
                       isContained
                         ? "h-52 w-full bg-white object-contain p-3 transition-transform duration-500 group-hover:scale-105"

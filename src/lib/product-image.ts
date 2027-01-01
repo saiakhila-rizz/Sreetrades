@@ -30,18 +30,6 @@ export const categoryImages: Record<string, string> = {
   Paints: paintings,
 };
 
-const containImageIds = new Set<string>([
-  "cpvc-fittings-items",
-  "tractor-sparc-cpvc",
-  "ultratech-cement",
-  "roff-tile-adhesive",
-  "birla-white-cement",
-]);
-
-export function isContainImage(productId: string) {
-  return containImageIds.has(productId);
-}
-
 import { STATIC_PRODUCTS } from "@/lib/static-products";
 
 const productImagesById: Record<string, string> = Object.fromEntries(

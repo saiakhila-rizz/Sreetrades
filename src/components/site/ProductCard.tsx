@@ -67,7 +67,7 @@ export function ProductCard({ product }: { product: PublicProduct }) {
           )}
           <div className="mt-auto pt-2">
             <InquiryDialog
-              productName={fullLabel}
+              defaultProduct={fullLabel}
               trigger={
                 <Button className="w-full" variant="default">
                   Enquire / Get Price
