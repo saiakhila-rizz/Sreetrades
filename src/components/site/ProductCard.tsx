@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: PublicProduct }) {
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={`View full image of ${fullLabel}`}
-          className="group relative aspect-4/3 w-full shrink-0 cursor-zoom-in overflow-hidden bg-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="group relative block aspect-4/3 w-full shrink-0 cursor-zoom-in touch-manipulation overflow-hidden bg-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <img
             src={imageSrc}
@@ -90,19 +90,19 @@ export function ProductCard({ product }: { product: PublicProduct }) {
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close full image"
-            className="fixed top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="fixed top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <div
             onClick={(event) => event.stopPropagation()}
-            className="flex max-h-[90vh] max-w-[94vw] flex-col items-center gap-3 rounded-lg bg-white p-3 shadow-2xl sm:p-4"
+            className="flex max-h-[90dvh] max-w-[94dvw] flex-col items-center gap-3 rounded-lg bg-white p-3 shadow-2xl sm:p-4"
           >
             <img
               src={imageSrc}
               alt={fullLabel}
-              className="max-h-[78vh] w-auto max-w-full object-contain"
+              className="max-h-[78dvh] w-auto max-w-full object-contain"
             />
             <p className="text-center text-sm font-medium text-neutral-800">{fullLabel}</p>
           </div>
