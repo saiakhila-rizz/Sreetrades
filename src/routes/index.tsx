@@ -69,13 +69,11 @@ function Index() {
           decoding="sync"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 18%, black 42%, black 100%), linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
-            WebkitMaskComposite: "source-in",
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 34%, black 56%, black 100%)",
             maskImage:
-              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 18%, black 42%, black 100%), linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
-            maskComposite: "intersect",
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 34%, black 56%, black 100%)",
           }}
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-auto max-w-none object-contain object-right-bottom opacity-30 transition-opacity duration-300 select-none sm:opacity-40 md:opacity-55 lg:opacity-80 xl:opacity-100"
+          className="pointer-events-none absolute inset-0 h-full w-full object-contain object-right-bottom select-none"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071629] via-[#071629]/75 to-transparent"
